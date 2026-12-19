@@ -58,9 +58,8 @@ class PROXY_SPID_PHP extends SPID_PHP {
 
 
         if(!$this->production) {
-            $button_local = "";
             if ($this->isIdPAvailable("LOCAL")) {
-                $button_local = "
+                $button_li .= "
                         <li class=\"spid-idp-button-link\" data-idp=\"localid\">
                             <a href=\"/proxy.php?client_id=".$this->client_id."&action=login&redirect_uri=".$this->redirect_uri."&idp=LOCAL&state=".$this->state."\">IDP LOCAL</a>
                         </li>
