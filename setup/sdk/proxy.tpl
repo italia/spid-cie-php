@@ -47,6 +47,7 @@
     $redirect_uri   = isset($_GET['redirect_uri'])? $_GET['redirect_uri'] : $clients[$client_id]['redirect_uri'][0];
     $state          = $_GET['state'];
     $idp            = $_GET['idp'];
+    $isCIE          = ($idp=="CIE" || $idp=="CIE TEST");
 
     $spidcie_level  = $clients[$client_id]['level'];
     if($spidcie_level===null || !in_array($spidcie_level, [1,2,3])) $spidcie_level = $isCIE? DEFAULT_CIE_LEVEL : DEFAULT_SPID_LEVEL;
@@ -68,7 +69,6 @@
                         $service = $clients[$client_id]['service'];
                     }
 
-                    $isCIE = ($idp=="CIE" || $idp=="CIE TEST");
                     $service = $isCIE? "cie" : $service;
 
                     $spidsdk = new SPID_PHP($production, $service);
