@@ -15,7 +15,7 @@ class PROXY_SPID_PHP extends SPID_PHP {
         parent::__construct($production, $servicename);
         $this->client_id = $client_id;
         $this->redirect_uri = urlencode($redirect_uri);
-        $this->state = $state;
+        $this->state = urlencode($state);
         $this->production = $production;
     }
 

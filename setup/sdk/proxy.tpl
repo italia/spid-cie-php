@@ -76,10 +76,10 @@
                     if(!$spidsdk->isIdPAvailable($idp)) {
                         if(PROXY_HOME) {
                             header('Location: ' . PROXY_HOME . 
-                                    '?client_id=' . $client_id .
+                                    '?client_id=' . urlencode($client_id) .
                                     '&level=' . $spidcie_level .
-                                    '&redirect_uri=' . $redirect_uri .
-                                    '&state=' . $state);
+                                    '&redirect_uri=' . urlencode($redirect_uri) .
+                                    '&state=' . urlencode($state));
                         } else {
                             http_response_code(404);
                             if(DEBUG) echo "idp not found"; 
@@ -140,7 +140,7 @@
                         if($idp=="EIDAS" || $idp=="EIDAS QA") $atcs_index = DEFAULT_EIDAS_ATCS_INDEX;
                         */
 
-                        $returnTo = $_SERVER['SCRIPT_URI'].'?action=login&idp='.$idp.'&client_id='.$client_id.'&redirect_uri='.$redirect_uri.'&state='.$state;
+                        $returnTo = $_SERVER['SCRIPT_URI'].'?action=login&idp='.urlencode($idp).'&client_id='.urlencode($client_id).'&redirect_uri='.urlencode($redirect_uri).'&state='.urlencode($state);
                         setcookie('SPIDPHP_PROXYRETURNTO', $returnTo, time()+60*5, '/');
                         $spidsdk->login($idp, $spidcie_level, $_SERVER['SCRIPT_URI'], $atcs_index);
                         die();
@@ -162,7 +162,7 @@
 
         case "logout":
             $return = $redirect_uri? $redirect_uri : $clients[$client_id]['redirect_uri'][0];
-            $return .= (strpos($return, '?') !== false)? '&state='.$state : '?state='.$state;
+            $return .= (strpos($return, '?') !== false)? '&state='.urlencode($state) : '?state='.urlencode($state);
 
             /* LOGOUT FOR SPID SERVICE */
             $service = "spid";

@@ -20,7 +20,7 @@
     $client_id = isset($_GET['client_id'])? $_GET['client_id'] : null;
     $level = (isset($_GET['level']) && $_GET['level'])? $_GET['level'] : 2;
     $redirect_uri = isset($_GET['redirect_uri'])? urldecode($_GET['redirect_uri']) : null;
-    $state = htmlspecialchars((isset($_GET['state']) && $_GET['state'])? $_GET['state'] : '');
+    $state = (isset($_GET['state']) && $_GET['state'])? $_GET['state'] : '';
     $idp = isset($_GET['idp'])? $_GET['idp'] : null;
 
     if($client_id==null || $client_id=='') { 
@@ -197,7 +197,7 @@
                                                     </div>
                                                     <div class="col-12 col-md-6 text-center">
                                                         <a id="btn-accedi" type="submit" class="btn p-0 border-0 my-3"
-                                                            href="/proxy.php?action=login&client_id=<?php echo $client_id; ?>&redirect_uri=<?php echo $redirect_uri; ?>&idp=<?php echo $production? "CIE" : "CIE TEST"; ?>&state=<?php echo $state; ?>">
+                                                            href="/proxy.php?action=login&client_id=<?php echo urlencode($client_id); ?>&redirect_uri=<?php echo urlencode($redirect_uri); ?>&idp=<?php echo urlencode($production? "CIE" : "CIE TEST"); ?>&state=<?php echo urlencode($state); ?>">
                                                             <img class="img-fluid" src="/assets/img/button_cie.png" alt="">
                                                             <span class="sr-only">Accedi con identità digitale CIE</span>
                                                         </a>
@@ -233,20 +233,20 @@
 
 <?php
         } else {
-            $proxy_url = "/proxy.php?action=login&client_id=".$client_id.
-                            "&redirect_uri=".$redirect_uri.
-                            "&state=".$state.
-                            "&idp=".$idp;
+            $proxy_url = "/proxy.php?action=login&client_id=".urlencode($client_id).
+                            "&redirect_uri=".urlencode($redirect_uri).
+                            "&state=".urlencode($state).
+                            "&idp=".urlencode($idp);
 
             header("Location: " . $proxy_url);
         }
 
     } else {
         $idp = $spidsdk->getIdPKey();
-        $proxy_url = "/proxy.php?action=login&client_id=".$client_id.
-                        "&redirect_uri=".$redirect_uri.
-                        "&state=".$state.
-                        "&idp=".$idp;
+        $proxy_url = "/proxy.php?action=login&client_id=".urlencode($client_id).
+                        "&redirect_uri=".urlencode($redirect_uri).
+                        "&state=".urlencode($state).
+                        "&idp=".urlencode($idp);
 
         header("Location: " . $proxy_url);
     }
