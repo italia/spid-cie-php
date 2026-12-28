@@ -194,19 +194,19 @@ class Setup {
 
             echo "Please insert the store sql dsn (" .
             $colors->getColoredString($_storeSqlDsn, "green") . "): ";
-            $storeSqlDsn = readline();
+            $storeSqlDsn = str_replace("'", "\'", readline());
             if ($storeSqlDsn == null || $storeSqlDsn == "") { 
                 $storeSqlDsn = $_storeSqlDsn;
             }                
             echo "Please insert the store sql username (" .
             $colors->getColoredString($_storeSqlUsername, "green") . "): ";
-            $storeSqlUsername = readline();
+            $storeSqlUsername = str_replace("'", "\'", readline());
             if ($storeSqlUsername == null || $storeSqlUsername == "") { 
                 $storeSqlUsername = $_storeSqlUsername;
             }
             echo "Please insert the store sql password (" .
             $colors->getColoredString($_storeSqlPassword, "green") . "): ";
-            $storeSqlPassword = readline();
+            $storeSqlPassword = str_replace("'", "\'", readline());
             if ($storeSqlPassword == null || $storeSqlPassword == "") { 
                 $storeSqlPassword = $_storeSqlPassword;
             }
