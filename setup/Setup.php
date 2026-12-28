@@ -192,28 +192,32 @@ class Setup {
 
         } else if($config['storeType']=="custom") {
 
-            echo "Please insert the store sql dsn (" .
-            $colors->getColoredString($_storeSqlDsn, "green") . "): ";
-            $storeSqlDsn = strtolower(readline());
-            if ($storeSqlDsn == null || $storeSqlDsn == "") { 
-                $storeSqlDsn = $_storeSqlDsn;
-            }                
-            echo "Please insert the store sql username (" .
-            $colors->getColoredString($_storeSqlUsername, "green") . "): ";
-            $storeSqlUsername = strtolower(readline());
-            if ($storeSqlUsername == null || $storeSqlUsername == "") { 
-                $storeSqlUsername = $_storeSqlUsername;
-            }
-            echo "Please insert the store sql password (" .
-            $colors->getColoredString($_storeSqlPassword, "green") . "): ";
-            $storeSqlPassword = strtolower(readline());
-            if ($storeSqlPassword == null || $storeSqlPassword == "") { 
-                $storeSqlPassword = $_storeSqlPassword;
+            if (!isset($config['storeSqlDsn'])) {
+                echo "Please insert the store sql dsn (" .
+                $colors->getColoredString($_storeSqlDsn, "green") . "): ";
+                $config['storeSqlDsn'] = str_replace("'", "\'", readline());
+                if ($config['storeSqlDsn'] == null || $config['storeSqlDsn'] == "") {
+                    $config['storeSqlDsn'] = $_storeSqlDsn;
+                }
             }
 
-            $config['storeSqlDsn'] = $storeSqlDsn;
-            $config['storeSqlUsername'] = $storeSqlUsername;
-            $config['storeSqlPassword'] = $storeSqlPassword;
+            if (!isset($config['storeSqlUsername'])) {
+                echo "Please insert the store sql username (" .
+                $colors->getColoredString($_storeSqlUsername, "green") . "): ";
+                $config['storeSqlUsername'] = str_replace("'", "\'", readline());
+                if ($config['storeSqlUsername'] == null || $config['storeSqlUsername'] == "") {
+                    $config['storeSqlUsername'] = $_storeSqlUsername;
+                }
+            }
+
+            if (!isset($config['storeSqlPassword'])) {
+                echo "Please insert the store sql password (" .
+                $colors->getColoredString($_storeSqlPassword, "green") . "): ";
+                $config['storeSqlPassword'] = str_replace("'", "\'", readline());
+                if ($config['storeSqlPassword'] == null || $config['storeSqlPassword'] == "") {
+                    $config['storeSqlPassword'] = $_storeSqlPassword;
+                }
+            }
 
         } else {
 
